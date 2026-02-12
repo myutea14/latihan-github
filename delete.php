@@ -1,0 +1,18 @@
+<?php
+include 'koneksi.php';
+
+$id = $_GET["id"];
+
+$query = mysqli_query($connectDatabase, "DELETE FROM makanan WHERE id = '$id'");
+
+   if ($query) {
+    echo 
+        "<script>
+    alert('Data Berhasil Dihapus');
+    window.location.href = 'view.php';
+    </script>";
+   } else {
+    echo "Data Gagal Dihapus: ";
+   } 
+   
+
